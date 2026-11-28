@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!DOCTYPE wml PUBLIC "-//WAPFORUM//DTD WML 1.1//EN" "http://www.wapforum.org/DTD/wml_1.1.xml">
+<wml>
+  <card id="main" title="粽子主页">
+    <p>
+      欢迎来到赛博极客的主页！<br/>
+      <a href="#about">关于我</a><br/>
+      <a href="http://wap.baidu.com">去百度</a>
+    </p>
+  </card>
+  <card id="about" title="关于">
+    <p>
+      WAP 极客：粽子。<br/>
+      <do type="accept" label="返回">
+        <go href="#main"/>
+      </do>
+    </p>
+  </card>
+</wml>
