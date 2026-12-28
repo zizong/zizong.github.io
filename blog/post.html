@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文章 · zizong-pi</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/github-dark.min.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <div class="brand">root@zizong-pi<span>:~#</span> <span class="cursor">_</span></div>
+    <nav class="top"><a href="index.html">← 返回文章列表</a></nav>
+  </header>
+
+  <article class="post">
+    <div class="post-header">
+      <h1 id="post-title">加载中…</h1>
+      <div class="meta" id="post-meta"></div>
+    </div>
+    <div class="content" id="post-content"><p class="loading">正在加载文章…</p></div>
+  </article>
+
+  <footer class="site">© 2026 zizong-pi</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.0/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked-highlight@2.1.2/lib/index.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/lib/common.min.js"></script>
+<script>
+marked.use(markedHighlight.markedHighlight({
+  langPrefix: 'hljs language-',
+  highlight(code, lang) {
+    const language = hljs.getLanguage(lang) ? lang : 'plaintext';
+    return hljs.highlight(code, { language }).value;
+  }
+}));
+
+(async function () {
+  const slug = new URLSearchParams(location.search).get('slug');
+  const titleEl = document.getElementById('post-title');
+  const metaEl = document.getElementById('post-meta');
+  const contentEl = document.getElementById('post-content');
+
+  if (!slug) {
+    titleEl.textContent = '缺少文章参数';
+    contentEl.innerHTML = '<p>地址里要带 <code>?slug=xxx</code>，从首页点进来就好。</p>';
+    return;
+  }
+
+  try {
+    const metaRes = await fetch('posts.json', { cache: 'no-store' });
+    const posts = await metaRes.json();
+    const meta = posts.find(p => p.slug === slug);
+    if (meta) {
+      document.title = meta.title + ' · zizong-pi';
+      titleEl.textContent = meta.title;
+      metaEl.textContent = [meta.date, ...(meta.tags || []).map(t => '#' + t)].join(' · ');
+    } else {
+      titleEl.textContent = slug;
+    }
+
+    const mdRes = await fetch(`posts/${encodeURIComponent(slug)}.md`, { cache: 'no-store' });
+    if (!mdRes.ok) throw new Error('找不到 posts/' + slug + '.md');
+    const md = await mdRes.text();
+    contentEl.innerHTML = marked.parse(md, { gfm: true, breaks: true });
+  } catch (e) {
+    titleEl.textContent = '加载失败';
+    contentEl.innerHTML = `<p>${e.message}</p>`;
+  }
+})();
+</script>
+</body>
+</html>
