@@ -1,0 +1,9 @@
+[
+  {
+    "slug": "2026-12-28-raspberry-pi-a-plus",
+    "title": "我把一台 2014 年的树莓派 A+ 折腾成了打印机服务器",
+    "date": "2026-12-28",
+    "tags": ["树莓派", "Alpine", "CUPS", "打印机"],
+    "summary": "单核 800MHz、512MB、只有一个 USB 口。Alpine 3.12 + 手编 hplip + CUPS，让手机 10 秒打印出一页。"
+  }
+]
